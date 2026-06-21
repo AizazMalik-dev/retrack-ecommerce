@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Retrack E-Commerce Services — Build, Grow & Track</title>
+<meta name="description" content="Retrack designs and builds online stores, manages your marketplaces, and keeps every order on track from first click to last mile." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   RETRACK — ENHANCED DESIGN SYSTEM
+   Palette: deep ink · route-orange · signal-teal · glow-gold
+   Signature: animated shipment tracker + particle starfield hero
+============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:            #0d0f14;
+  --ink-soft:       #13161d;
+  --ink-softer:     #181c24;
+  --panel:          #1a1e27;
+  --panel-2:        #1f2330;
+  --panel-border:   #282d3c;
+  --panel-border-soft: #1f2330;
+
+  --orange:         #ff6a3d;
+  --orange-dim:     #c44e2a;
+  --orange-glow:    rgba(255, 106, 61, 0.18);
+  --orange-soft:    rgba(255, 106, 61, 0.10);
+
+  --teal:           #3ddc97;
+  --teal-soft:      rgba(61, 220, 151, 0.12);
+  --teal-glow:      rgba(61, 220, 151, 0.25);
+
+  --gold:           #f5c842;
+  --gold-soft:      rgba(245, 200, 66, 0.10);
+
+  --ivory:          #f0ece4;
+  --fog:            #8a93a6;
+  --fog-dim:        #5c6272;
+
+  --font-display:   'Space Grotesk', sans-serif;
+  --font-body:      'Inter', sans-serif;
+  --font-mono:      'JetBrains Mono', monospace;
+
+  --max-width:      1160px;
+  --r-sm:           8px;
+  --r-md:           14px;
+  --r-lg:           22px;
+  --r-xl:           32px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+h1,h2,h3,h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.015em; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+img, svg { display: block; max-width: 100%; }
+
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Layout helpers ── */
+.wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 32px; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--orange);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 4px var(--orange-soft);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+.eyebrow.teal { color: var(--teal); }
+.eyebrow.teal::before { background: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft); }
+
+.section-head { max-width: 640px; margin-bottom: 60px; }
+.section-head h2 { font-size: clamp(28px, 3.4vw, 42px); margin: 14px 0; }
+.section-head p  { color: var(--fog); font-size: 16.5px; line-height: 1.7; }
+
+/* ── Buttons ── */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 13px 26px;
+  border-radius: 100px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.18s cubic-bezier(.34,1.56,.64,1), box-shadow 0.18s ease, background 0.2s;
+  border: 1.5px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.08);
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.btn:hover::after { opacity: 1; }
+.btn:hover { transform: translateY(-3px); }
+
+.btn-primary {
+  background: var(--orange);
+  color: #1a0d00;
+  box-shadow: 0 4px 24px var(--orange-glow);
+}
+.btn-primary:hover { background: #ff7c54; box-shadow: 0 8px 32px rgba(255,106,61,0.35); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ivory);
+  border-color: var(--panel-border);
+}
+.btn-ghost:hover { border-color: var(--fog-dim); }
+
+/* ── Scroll-reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(.16,1,.3,1), transform 0.7s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  transition: background 0.3s, box-shadow 0.3s, backdrop-filter 0.3s;
+}
+.navbar.scrolled {
+  background: rgba(13, 15, 20, 0.92);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--panel-border-soft);
+}
+.nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: padding 0.3s;
+}
+.navbar.scrolled .nav-inner { padding: 14px 32px; }
+
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-mark {
+  width: 40px; height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(150deg, var(--orange) 0%, var(--orange-dim) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 18px;
+  color: #1a0d00;
+  position: relative;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px var(--orange-glow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.logo:hover .logo-mark { transform: scale(1.07); box-shadow: 0 6px 24px rgba(255,106,61,0.4); }
+.logo-mark::after {
+  content: '';
+  position: absolute;
+  bottom: 7px; right: 7px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 2px #1a0d00;
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+.logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+.logo-text strong { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+.logo-sub {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--fog-dim);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.nav-links { display: flex; align-items: center; gap: 36px; }
+.nav-links a {
+  font-size: 14px;
+  color: var(--fog);
+  transition: color 0.15s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0; right: 100%;
+  height: 1px;
+  background: var(--orange);
+  transition: right 0.2s ease;
+}
+.nav-links a:hover { color: var(--ivory); }
+.nav-links a:hover::after { right: 0; }
+
+.nav-right { display: flex; align-items: center; gap: 16px; }
+
+.hamburger {
+  display: none;
+  width: 38px; height: 38px;
+  align-items: center; justify-content: center;
+  color: var(--ivory);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--panel-border);
+  transition: border-color 0.2s, background 0.2s;
+}
+.hamburger:hover { background: var(--panel); border-color: var(--fog-dim); }
+
+.nav-mobile {
+  display: none;
+  flex-direction: column;
+  padding: 8px 32px 24px;
+  border-top: 1px solid var(--panel-border-soft);
+  background: rgba(13, 15, 20, 0.97);
+  backdrop-filter: blur(20px);
+}
+.nav-mobile.open { display: flex; }
+.nav-mobile a {
+  padding: 13px 0;
+  color: var(--fog);
+  font-size: 15px;
+  border-bottom: 1px solid var(--panel-border-soft);
+  transition: color 0.15s, padding-left 0.2s;
+}
+.nav-mobile a:hover { color: var(--ivory); padding-left: 8px; }
+
+@media (max-width: 880px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+}
+
+/* ============================================================
+   HERO
+============================================================ */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Particle canvas */
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Gradient blobs */
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-blob-1 {
+  width: 700px; height: 500px;
+  top: -10%; left: -8%;
+  background: radial-gradient(ellipse, rgba(255,106,61,0.18), transparent 65%);
+  animation: blob-drift 12s ease-in-out infinite alternate;
+}
+.hero-blob-2 {
+  width: 600px; height: 450px;
+  top: 5%; right: -10%;
+  background: radial-gradient(ellipse, rgba(61,220,151,0.12), transparent 65%);
+  animation: blob-drift 15s ease-in-out infinite alternate-reverse;
+}
+.hero-blob-3 {
+  width: 400px; height: 400px;
+  bottom: -5%; left: 30%;
+  background: radial-gradient(ellipse, rgba(245,200,66,0.07), transparent 65%);
+  animation: blob-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes blob-drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(30px, -20px) scale(1.08); }
+}
+
+.hero-inner {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* Badge */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 100px;
+  padding: 7px 16px 7px 8px;
+  margin-bottom: 28px;
+  font-size: 12.5px;
+  color: var(--fog);
+}
+.hero-badge-dot {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--teal-soft);
+  border: 1px solid var(--teal);
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-badge-dot span {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+.hero-badge strong { color: var(--ivory); }
+
+.hero-copy h1 {
+  font-size: clamp(38px, 5.2vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  margin-bottom: 24px;
+}
+.hero-copy h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--orange), #ffad3d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 17px;
+  color: var(--fog);
+  max-width: 490px;
+  line-height: 1.7;
+  margin-bottom: 38px;
+}
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+
+.hero-proof {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--panel-border-soft);
+  flex-wrap: wrap;
+}
+.hero-proof-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hero-proof-item span:first-child {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--ivory);
+  font-weight: 500;
+}
+.hero-proof-item span:last-child {
+  font-size: 11.5px;
+  color: var(--fog-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── Tracker Card (enhanced) ── */
+.tracker-wrap {
+  position: relative;
+}
+.tracker-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(255,106,61,0.12), transparent);
+  border-radius: 50%;
+  animation: tracker-glow 4s ease-in-out infinite alternate;
+  z-index: 0;
+}
+@keyframes tracker-glow {
+  from { opacity: 0.6; transform: scale(0.95); }
+  to   { opacity: 1;   transform: scale(1.05); }
+}
+
+.tracker-card {
+  position: relative; z-index: 1;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--r-xl);
+  padding: 28px;
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.04) inset;
+  animation: card-float 6s ease-in-out infinite;
+}
+@keyframes card-float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+.tracker-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--panel-border-soft);
+  margin-bottom: 24px;
+}
+.tracker-id-badge {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--ink-softer);
+  border: 1px solid var(--panel-border);
+  border-radius: 100px;
+  padding: 5px 12px;
+}
+.tracker-id-badge span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fog);
+}
+
+/* Route */
+.route-container { position: relative; padding-bottom: 22px; }
+.route-track {
+  position: relative;
+  height: 4px;
+  background: var(--panel-border);
+  border-radius: 2px;
+  margin: 0 10px;
+}
+.route-fill {
+  position: absolute;
+  inset: 0;
+  width: 56%;
+  background: linear-gradient(90deg, var(--orange-dim), var(--orange), #ffad3d);
+  border-radius: 2px;
+  background-size: 200% 100%;
+  animation: shimmer-fill 2.4s linear infinite;
+}
+.route-fill::after {
+  content: '';
+  position: absolute;
+  right: -6px; top: 50%;
+  transform: translateY(-50%);
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 5px var(--orange-glow);
+  animation: pulse-ring 1.8s ease-in-out infinite;
+}
+
+@keyframes shimmer-fill {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+.route-stops {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -6px;
+}
+.stop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+.stop-dot {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  border: 2px solid var(--panel-border);
+  transition: all 0.3s;
+  position: relative; z-index: 1;
+}
+.stop.done .stop-dot {
+  background: var(--orange);
+  border-color: var(--orange);
+  box-shadow: 0 0 8px rgba(255,106,61,0.5);
+}
+.stop.active .stop-dot {
+  background: var(--ink);
+  border-color: var(--orange);
+  box-shadow: 0 0 0 5px var(--orange-glow);
+  animation: pulse-ring 1.8s ease-in-out infinite;
+}
+.stop-label {
+  font-size: 10.5px;
+  text-align: center;
+  color: var(--fog-dim);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.stop.done .stop-label,
+.stop.active .stop-label { color: var(--fog); }
+
+/* Tracker meta */
+.tracker-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--panel-border-soft);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  margin-top: 20px;
+  border: 1px solid var(--panel-border-soft);
+}
+.meta-cell {
+  background: var(--ink-softer);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.meta-cell:hover { background: var(--panel); }
+.meta-key {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--fog-dim);
+}
+.meta-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ivory);
+}
+.meta-val.live { color: var(--teal); }
+
+/* Floating chips */
+.tracker-chips {
+  display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap;
+}
+.chip {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  border: 1px solid;
+  white-space: nowrap;
+}
+.chip-green { color: var(--teal); border-color: rgba(61,220,151,0.3); background: var(--teal-soft); }
+.chip-orange { color: var(--orange); border-color: rgba(255,106,61,0.3); background: var(--orange-soft); }
+.chip-gold { color: var(--gold); border-color: rgba(245,200,66,0.3); background: var(--gold-soft); }
+
+@media (max-width: 960px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .tracker-wrap { max-width: 480px; margin: 0 auto; }
+}
+
+/* ============================================================
+   STATS MARQUEE
+============================================================ */
+.stats-band {
+  border-top: 1px solid var(--panel-border-soft);
+  border-bottom: 1px solid var(--panel-border-soft);
+  background: var(--ink-soft);
+  overflow: hidden;
+  padding: 30px 0;
+}
+.stats-track {
+  display: flex;
+  gap: 0;
+  animation: marquee 28s linear infinite;
+  width: max-content;
+}
+.stats-track:hover { animation-play-state: paused; }
+.stat-item {
+  display: flex; align-items: center;
+  padding: 0 44px;
+  border-right: 1px solid var(--panel-border-soft);
+  gap: 14px;
+  flex-shrink: 0;
+}
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: clamp(20px, 2.5vw, 28px);
+  color: var(--ivory);
+  font-weight: 500;
+}
+.stat-label { font-size: 13px; color: var(--fog); }
+.stat-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   SERVICES
+============================================================ */
+.services { padding: 110px 0; }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--panel-border-soft);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  border: 1px solid var(--panel-border-soft);
+}
+.service-card {
+  background: var(--panel);
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.25s;
+  cursor: default;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--orange-glow), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.service-card:hover::before { opacity: 1; }
+.service-card:hover { background: var(--panel-2); }
+
+.svc-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 22px;
+}
+.svc-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: var(--orange-soft);
+  border: 1px solid rgba(255,106,61,0.2);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--orange);
+  transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), background 0.2s;
+}
+.service-card:hover .svc-icon {
+  transform: scale(1.15) rotate(-5deg);
+  background: var(--orange-glow);
+}
+.svc-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fog-dim);
+  letter-spacing: 0.05em;
+}
+.service-card h3 { font-size: 18px; margin-bottom: 10px; }
+.service-card p  { font-size: 14px; color: var(--fog); line-height: 1.65; }
+
+.svc-arrow {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--orange);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.2s, transform 0.25s;
+}
+.service-card:hover .svc-arrow { opacity: 1; transform: none; }
+
+@media (max-width: 880px) { .services-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .services-grid { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   PROCESS
+============================================================ */
+.process { padding: 0 0 110px; }
+
+.process-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+}
+.process-timeline::after {
+  content: '';
+  position: absolute;
+  top: 24px; left: 6%; right: 6%;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--panel-border) 0 10px,
+    transparent 10px 20px
+  );
+}
+
+.step-card {
+  position: relative;
+  padding: 0 16px 0 0;
+  cursor: default;
+}
+.step-num {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  border: 1px solid var(--panel-border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--orange);
+  position: relative; z-index: 1;
+  margin-bottom: 24px;
+  transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+.step-card:hover .step-num {
+  transform: scale(1.15);
+  border-color: var(--orange);
+  background: var(--orange-soft);
+  box-shadow: 0 0 0 8px var(--orange-soft);
+}
+.step-card h3 { font-size: 17px; margin-bottom: 10px; transition: color 0.2s; }
+.step-card:hover h3 { color: var(--orange); }
+.step-card p  { font-size: 14px; color: var(--fog); line-height: 1.65; }
+
+@media (max-width: 880px) {
+  .process-timeline { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+  .process-timeline::after { display: none; }
+}
+@media (max-width: 560px) {
+  .process-timeline { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   WORK / CASE STUDIES
+============================================================ */
+.work { padding: 0 0 110px; }
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.work-card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--r-lg);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.work-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--orange), var(--teal));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(.16,1,.3,1);
+}
+.work-card:hover { border-color: var(--panel-border); transform: translateY(-4px); }
+.work-card:hover::before { transform: scaleX(1); }
+
+.work-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+.work-card h3 { font-size: 22px; }
+.work-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border: 1px solid rgba(61,220,151,0.2);
+  padding: 5px 11px;
+  border-radius: 100px;
+  flex-shrink: 0;
+}
+.work-card > p {
+  font-size: 14.5px;
+  color: var(--fog);
+  line-height: 1.65;
+  margin-bottom: 28px;
+}
+.work-metrics {
+  display: flex;
+  gap: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--panel-border-soft);
+}
+.metric-val {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--orange);
+  display: block;
+  margin-bottom: 3px;
+}
+.metric-label { font-size: 12px; color: var(--fog-dim); }
+
+@media (max-width: 780px) { .work-grid { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   TESTIMONIALS
+============================================================ */
+.testimonials { padding: 0 0 110px; }
+
+.t-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.t-card {
+  background: var(--ink-soft);
+  border: 1px solid var(--panel-border-soft);
+  border-radius: var(--r-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.25s;
+}
+.t-card:hover { border-color: var(--panel-border); transform: translateY(-3px); }
+.t-card::before {
+  content: '"';
+  position: absolute;
+  top: -10px; left: 18px;
+  font-size: 120px;
+  font-family: var(--font-display);
+  color: var(--orange);
+  opacity: 0.06;
+  line-height: 1;
+  pointer-events: none;
+}
+.t-stars { display: flex; gap: 3px; }
+.t-star { color: var(--gold); font-size: 14px; }
+.t-text { font-size: 15.5px; line-height: 1.7; color: var(--ivory); flex: 1; }
+.t-author { display: flex; align-items: center; gap: 12px; }
+.t-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--orange);
+  flex-shrink: 0;
+}
+.t-name { font-size: 14px; font-weight: 600; }
+.t-role { font-size: 12px; color: var(--fog-dim); }
+
+@media (max-width: 780px) { .t-grid { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   TEAM
+============================================================ */
+.team { padding: 0 0 110px; }
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.team-card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--r-xl);
+  padding: 36px;
+  display: flex;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.team-card:hover { border-color: var(--orange-dim); transform: translateY(-4px); }
+.team-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--orange), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.team-card:hover::after { transform: scaleX(1); }
+
+.team-avatar {
+  width: 80px; height: 80px;
+  border-radius: 20px;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--ink-softer);
+  border: 1px solid var(--panel-border);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+.team-card:hover .team-avatar { transform: scale(1.05) rotate(-2deg); }
+.team-avatar::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, var(--panel-border) 1px, transparent 1.5px);
+  background-size: 9px 9px;
+  opacity: 0.7;
+}
+.avatar-letters {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--orange);
+  position: relative; z-index: 1;
+}
+.team-info .name { font-size: 20px; margin-bottom: 3px; }
+.team-info .role {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--teal);
+  margin-bottom: 14px;
+  display: block;
+}
+.team-info p { font-size: 14px; color: var(--fog); line-height: 1.65; }
+
+@media (max-width: 780px) {
+  .team-grid { grid-template-columns: 1fr; }
+  .team-card { flex-direction: column; }
+}
+
+/* ============================================================
+   CONTACT
+============================================================ */
+.contact { padding: 0 0 110px; }
+
+.contact-wrap {
+  background: var(--ink-soft);
+  border: 1px solid var(--panel-border-soft);
+  border-radius: var(--r-xl);
+  padding: 64px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 56px;
+  position: relative;
+  overflow: hidden;
+}
+.contact-wrap::before {
+  content: '';
+  position: absolute;
+  top: -100px; left: -100px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255,106,61,0.1), transparent 65%);
+  pointer-events: none;
+}
+
+.contact-info h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin: 14px 0 16px;
+}
+.contact-info > p {
+  color: var(--fog);
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.contact-details { display: flex; flex-direction: column; gap: 20px; }
+.contact-detail-row { display: flex; flex-direction: column; gap: 4px; }
+.detail-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--fog-dim);
+}
+.detail-value {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--ivory);
+  transition: color 0.15s;
+}
+a.detail-value:hover { color: var(--orange); }
+
+/* Form */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.form-field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+.form-field label { font-size: 12.5px; color: var(--fog); font-weight: 500; }
+.form-field input,
+.form-field select,
+.form-field textarea {
+  background: var(--ink);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--r-sm);
+  padding: 13px 16px;
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px var(--orange-soft);
+}
+.form-field input::placeholder,
+.form-field textarea::placeholder { color: var(--fog-dim); }
+.form-field select option { background: var(--panel); }
+
+.submit-btn {
+  width: 100%;
+  justify-content: center;
+  font-size: 15.5px;
+  padding: 15px 24px;
+  position: relative;
+  overflow: hidden;
+}
+.submit-btn .spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(26,13,0,0.3);
+  border-top-color: #1a0d00;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+}
+.submit-btn.loading .btn-text { display: none; }
+.submit-btn.loading .spinner { display: block; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.form-success {
+  background: var(--teal-soft);
+  border: 1px solid rgba(61,220,151,0.4);
+  border-radius: var(--r-md);
+  padding: 20px 22px;
+  font-size: 15px;
+  color: var(--ivory);
+  display: flex; align-items: flex-start; gap: 14px;
+  animation: success-in 0.5s cubic-bezier(.16,1,.3,1);
+}
+@keyframes success-in {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+.form-success-icon {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--teal-glow);
+  border: 1px solid var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  color: var(--teal);
+}
+.form-success-text strong { display: block; margin-bottom: 4px; color: var(--teal); }
+
+@media (max-width: 880px) {
+  .contact-wrap { grid-template-columns: 1fr; padding: 36px 28px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   CTA BAND
+============================================================ */
+.cta-band {
+  padding: 0 0 110px;
+}
+.cta-inner {
+  background: linear-gradient(135deg, var(--orange) 0%, #ff4a1c 40%, #c44e2a 100%);
+  border-radius: var(--r-xl);
+  padding: 64px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-inner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='1' fill='rgba(255,255,255,0.07)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.cta-inner h2 {
+  font-size: clamp(28px, 4vw, 48px);
+  color: #1a0d00;
+  margin-bottom: 14px;
+}
+.cta-inner p { font-size: 17px; color: rgba(26,13,0,0.7); margin-bottom: 34px; max-width: 480px; margin-left: auto; margin-right: auto; }
+.btn-dark {
+  background: #1a0d00;
+  color: var(--orange);
+  border-color: transparent;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+.btn-dark:hover { background: #0d0600; box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.footer {
+  border-top: 1px solid var(--panel-border-soft);
+  padding: 60px 0 32px;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 44px;
+  padding-bottom: 48px;
+}
+.footer-brand p {
+  margin-top: 16px;
+  color: var(--fog);
+  font-size: 14px;
+  line-height: 1.65;
+  max-width: 280px;
+}
+.footer-social { display: flex; gap: 10px; margin-top: 20px; }
+.social-link {
+  width: 34px; height: 34px;
+  border-radius: var(--r-sm);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--fog);
+  font-size: 14px;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+}
+.social-link:hover { background: var(--panel-2); border-color: var(--fog-dim); color: var(--ivory); transform: translateY(-2px); }
+
+.footer-col h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fog-dim);
+  margin-bottom: 18px;
+}
+.footer-col ul li { margin-bottom: 12px; }
+.footer-col ul li a {
+  font-size: 14px;
+  color: var(--fog);
+  transition: color 0.15s, padding-left 0.2s;
+  display: inline-block;
+}
+.footer-col ul li a:hover { color: var(--ivory); padding-left: 4px; }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  border-top: 1px solid var(--panel-border-soft);
+  font-size: 13px;
+  color: var(--fog-dim);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-bottom a { color: var(--fog); transition: color 0.15s; }
+.footer-bottom a:hover { color: var(--orange); }
+
+@media (max-width: 880px) { .footer-top { grid-template-columns: 1fr 1fr; row-gap: 36px; } }
+@media (max-width: 560px) { .footer-top { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   GLOBAL KEYFRAMES
+============================================================ */
+@keyframes pulse-dot {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+@keyframes pulse-ring {
+  0%,100% { box-shadow: 0 0 0 5px var(--orange-glow); }
+  50%      { box-shadow: 0 0 0 10px transparent; }
+}
+
+/* ============================================================
+   BACK TO TOP
+============================================================ */
+.back-top {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  color: var(--fog);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.3s, transform 0.3s, background 0.2s, color 0.2s;
+  cursor: pointer;
+}
+.back-top.show { opacity: 1; pointer-events: auto; transform: none; }
+.back-top:hover { background: var(--orange); color: #1a0d00; border-color: var(--orange); }
+
+/* ============================================================
+   RESPONSIVE PATCHES
+============================================================ */
+@media (max-width: 600px) {
+  .wrap { padding: 0 20px; }
+  .hero { padding: 100px 0 60px; }
+  .btn { font-size: 14px; padding: 12px 20px; }
+  .cta-inner { padding: 40px 24px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================ NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#top" class="logo">
+      <span class="logo-mark">R</span>
+      <span class="logo-text">
+        <strong>Retrack</strong>
+        <span class="logo-sub">E-Commerce Services</span>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#work">Work</a>
+      <a href="#team">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#contact" class="btn btn-primary" style="padding:10px 20px;font-size:13.5px">Get a Quote</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path id="ham-icon" d="M2 5H16M2 9H16M2 13H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <nav class="nav-mobile" id="nav-mobile">
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#process" class="mobile-link">Process</a>
+    <a href="#work" class="mobile-link">Work</a>
+    <a href="#team" class="mobile-link">About</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </nav>
+</header>
+
+<!-- ============================================================ HERO -->
+<section class="hero" id="top">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-blob hero-blob-3"></div>
+
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"><span></span></div>
+        <span>Live across <strong>12 marketplaces</strong></span>
+      </div>
+      <h1>Commerce that<br /><em>stays on track.</em></h1>
+      <p class="hero-sub">
+        Retrack designs and builds online stores, manages your marketplaces, and keeps
+        every order, every metric, and every customer moving in the right direction —
+        from first click to last mile.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">
+          Start a Project
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M8 3L12 7L8 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#work" class="btn btn-ghost">See Our Work</a>
+      </div>
+      <div class="hero-proof">
+        <div class="hero-proof-item">
+          <span>180+</span><span>Stores Launched</span>
+        </div>
+        <div class="hero-proof-item">
+          <span>$42M+</span><span>GMV Processed</span>
+        </div>
+        <div class="hero-proof-item">
+          <span>98%</span><span>On-time Delivery</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tracker-wrap">
+      <div class="tracker-card">
+        <div class="tracker-header">
+          <span class="eyebrow teal">Live Order</span>
+          <div class="tracker-id-badge">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="5.5" r="4.5" stroke="#3ddc97" stroke-width="1.2"/><path d="M5.5 3V5.5L7 7" stroke="#3ddc97" stroke-width="1.2" stroke-linecap="round"/></svg>
+            <span>#RTK-849213</span>
+          </div>
+        </div>
+
+        <div class="route-container">
+          <div class="route-track">
+            <div class="route-fill"></div>
+          </div>
+          <div class="route-stops">
+            <div class="stop done">
+              <div class="stop-dot"></div>
+              <span class="stop-label">Placed</span>
+            </div>
+            <div class="stop done">
+              <div class="stop-dot"></div>
+              <span class="stop-label">Processing</span>
+            </div>
+            <div class="stop active">
+              <div class="stop-dot"></div>
+              <span class="stop-label">Shipped</span>
+            </div>
+            <div class="stop">
+              <div class="stop-dot"></div>
+              <span class="stop-label">Out for<br>Delivery</span>
+            </div>
+            <div class="stop">
+              <div class="stop-dot"></div>
+              <span class="stop-label">Delivered</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tracker-meta">
+          <div class="meta-cell">
+            <span class="meta-key">ETA</span>
+            <span class="meta-val">Jun 24, 2026</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-key">Carrier</span>
+            <span class="meta-val">Retrack Logistics</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-key">Status</span>
+            <span class="meta-val live">● On time</span>
+          </div>
+        </div>
+
+        <div class="tracker-chips">
+          <span class="chip chip-green">✓ Inventory synced</span>
+          <span class="chip chip-orange">⚡ Express route</span>
+          <span class="chip chip-gold">★ VIP customer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ STATS MARQUEE -->
+<div class="stats-band">
+  <div class="stats-track" id="stats-track">
+    <div class="stat-item"><span class="stat-value">180+</span><span class="stat-label">Stores Launched</span></div>
+    <div class="stat-item"><span class="stat-dot"></span><span class="stat-value">$42M+</span><span class="stat-label">GMV Processed</span></div>
+    <div class="stat-item"><span class="stat-dot"></span><span class="stat-value">12</span><span class="stat-label">Marketplaces</span></div>
+    <div class="stat-item"><span class="stat-dot"></span><span class="stat-value">98%</span><span class="stat-label">On-time Delivery</span></div>
+    <div class="stat-item"><span class="stat-dot"></span><span class="stat-value">5★</span><span class="stat-label">Client Rating</span></div>
+    <div class="stat-item"><span class="stat-dot"></span><span class="stat-value">3.1×</span><span class="stat-label">Avg. ROAS</span></div>
+    <div class="stat-item"><span class="stat-dot"></span><span class="stat-value">24h</span><span class="stat-label">Response Time</span></div>
+    <div class="stat-item"><span class="stat-dot"></span><span class="stat-value">64%</span><span class="stat-label">Avg. Conversion Lift</span></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="stat-item"><span class="stat-dot"></span><span class="stat-value">180+</span><span class="stat-label">Stores Launched</span></div>
+    <div class="stat-item"><span class="stat-dot"></span><span class="stat-value">$42M+</span><span class="stat-label">GMV Processed</span></div>
+    <div class="stat-item"><span class="stat-dot"></span><span class="stat-value">12</span><span class="stat-label">Marketplaces</span></div>
+    <div class="stat-item"><span class="stat-dot"></span><span class="stat-value">98%</span><span class="stat-label">On-time Delivery</span></div>
+    <div class="stat-item"><span class="stat-dot"></span><span class="stat-value">5★</span><span class="stat-label">Client Rating</span></div>
+    <div class="stat-item"><span class="stat-dot"></span><span class="stat-value">3.1×</span><span class="stat-label">Avg. ROAS</span></div>
+    <div class="stat-item"><span class="stat-dot"></span><span class="stat-value">24h</span><span class="stat-label">Response Time</span></div>
+    <div class="stat-item"><span class="stat-dot"></span><span class="stat-value">64%</span><span class="stat-label">Avg. Conversion Lift</span></div>
+  </div>
+</div>
+
+<!-- ============================================================ SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What We Do</span>
+      <h2>Everything your store needs to run, in one place.</h2>
+      <p>From the first line of code to the last mile of delivery, Retrack handles the build, the growth, and the full operations behind it.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <div class="svc-head">
+          <span class="svc-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 7L4 3H16L17 7M3 7V16H17V7M3 7H17M7 16V12H13V16" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="svc-code">SVC-01</span>
+        </div>
+        <h3>Storefront Development</h3>
+        <p>Custom Shopify, WooCommerce, and headless builds engineered around your catalog, pricing, and checkout flow.</p>
+        <span class="svc-arrow">Learn more <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="svc-head">
+          <span class="svc-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 10H17.5M10 2.5C12 4.8 13.2 7.3 13.2 10S12 15.2 10 17.5C8 15.2 6.8 12.7 6.8 10S8 4.8 10 2.5Z" stroke="currentColor" stroke-width="1.4"/></svg>
+          </span>
+          <span class="svc-code">SVC-02</span>
+        </div>
+        <h3>Marketplace Management</h3>
+        <p>Listing optimization, ad spend, and account health across Amazon, eBay, Walmart, and Etsy.</p>
+        <span class="svc-arrow">Learn more <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="svc-head">
+          <span class="svc-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="11" height="9" rx="1" stroke="currentColor" stroke-width="1.4"/><path d="M13 8H16L18 11V14H13V8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="5.5" cy="15.5" r="1.7" stroke="currentColor" stroke-width="1.3"/><circle cx="15" cy="15.5" r="1.7" stroke="currentColor" stroke-width="1.3"/></svg>
+          </span>
+          <span class="svc-code">SVC-03</span>
+        </div>
+        <h3>Fulfillment & Order Tracking</h3>
+        <p>Inventory sync, shipping integrations, and real-time order-status dashboards for you and your customers.</p>
+        <span class="svc-arrow">Learn more <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <div class="svc-head">
+          <span class="svc-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M2 7H18M7 7V17" stroke="currentColor" stroke-width="1.4"/></svg>
+          </span>
+          <span class="svc-code">SVC-04</span>
+        </div>
+        <h3>Conversion & UX Design</h3>
+        <p>Storefront audits, A/B tested layouts, and checkout flows built to reduce cart abandonment.</p>
+        <span class="svc-arrow">Learn more <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="svc-head">
+          <span class="svc-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="10" r="1" fill="currentColor"/></svg>
+          </span>
+          <span class="svc-code">SVC-05</span>
+        </div>
+        <h3>Retargeting & Growth Marketing</h3>
+        <p>Email flows, retargeting ads, and lifecycle campaigns that bring customers back to buy again.</p>
+        <span class="svc-arrow">Learn more <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="svc-head">
+          <span class="svc-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17V3M3 17H17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M6 14V11M10 14V7.5M14 14V5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </span>
+          <span class="svc-code">SVC-06</span>
+        </div>
+        <h3>Analytics & Reporting</h3>
+        <p>One dashboard tracking revenue, CAC, LTV, and fulfillment performance across every channel.</p>
+        <span class="svc-arrow">Learn more <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How It Works</span>
+      <h2>A clear path from first call to first sale.</h2>
+      <p>Four stages — so you always know exactly where your project stands.</p>
+    </div>
+
+    <div class="process-timeline">
+      <div class="step-card reveal reveal-delay-1">
+        <div class="step-num">01</div>
+        <h3>Discover</h3>
+        <p>We audit your current store, catalog, and operations to find what's holding growth back.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-num">02</div>
+        <h3>Build</h3>
+        <p>We design and develop your storefront or marketplace presence, built around your catalog.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-3">
+        <div class="step-num">03</div>
+        <h3>Launch</h3>
+        <p>We go live with tracking, payments, and fulfillment fully wired into your store.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-4">
+        <div class="step-num">04</div>
+        <h3>Track & Optimize</h3>
+        <p>We monitor performance and iterate, so every release moves your numbers forward.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ WORK -->
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Recent Work</span>
+      <h2>Stores we've built, grown, and kept on track.</h2>
+      <p>A sample of the storefronts, marketplace launches, and growth programs we've shipped.</p>
+    </div>
+
+    <div class="work-grid">
+      <div class="work-card reveal reveal-delay-1">
+        <div class="work-card-head">
+          <h3>Lumen Home Goods</h3>
+          <span class="work-tag">Shopify Rebuild</span>
+        </div>
+        <p>Rebuilt a slow, template-based store on a fast custom Shopify theme with a streamlined checkout flow that converts.</p>
+        <div class="work-metrics">
+          <div><span class="metric-val">+64%</span><span class="metric-label">Conversion rate</span></div>
+          <div><span class="metric-val">1.4s</span><span class="metric-label">Avg. load time</span></div>
+        </div>
+      </div>
+
+      <div class="work-card reveal reveal-delay-2">
+        <div class="work-card-head">
+          <h3>Northfield Outdoors</h3>
+          <span class="work-tag">Marketplace Expansion</span>
+        </div>
+        <p>Took a single-channel Shopify store live across five marketplaces with fully synced inventory and automated listing management.</p>
+        <div class="work-metrics">
+          <div><span class="metric-val">5</span><span class="metric-label">New channels</span></div>
+          <div><span class="metric-val">+38%</span><span class="metric-label">Revenue, 90 days</span></div>
+        </div>
+      </div>
+
+      <div class="work-card reveal reveal-delay-3">
+        <div class="work-card-head">
+          <h3>Petal & Pine</h3>
+          <span class="work-tag">Headless + Fulfillment</span>
+        </div>
+        <p>Built a headless storefront and automated fulfillment pipeline, cutting manual order handling almost entirely.</p>
+        <div class="work-metrics">
+          <div><span class="metric-val">92%</span><span class="metric-label">Orders automated</span></div>
+          <div><span class="metric-val">−2 days</span><span class="metric-label">Avg. ship time</span></div>
+        </div>
+      </div>
+
+      <div class="work-card reveal reveal-delay-4">
+        <div class="work-card-head">
+          <h3>Forge Supply Co.</h3>
+          <span class="work-tag">Retargeting Program</span>
+        </div>
+        <p>Launched lifecycle email and retargeting ads to recover abandoned carts and increase repeat purchase rates.</p>
+        <div class="work-metrics">
+          <div><span class="metric-val">3.1×</span><span class="metric-label">Return on ad spend</span></div>
+          <div><span class="metric-val">+21%</span><span class="metric-label">Repeat purchase rate</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Client Feedback</span>
+      <h2>What store owners say after working with us.</h2>
+    </div>
+
+    <div class="t-grid">
+      <div class="t-card reveal reveal-delay-1">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"Retrack rebuilt our checkout and cut cart abandonment in half within six weeks. The dashboard alone was worth the investment."</p>
+        <div class="t-author">
+          <span class="t-avatar">OL</span>
+          <div>
+            <div class="t-name">Operations Lead</div>
+            <div class="t-role">Lumen Home Goods</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card reveal reveal-delay-2">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"We finally have one dashboard for every marketplace we sell on. No more spreadsheets, no more guessing what shipped."</p>
+        <div class="t-author">
+          <span class="t-avatar">NF</span>
+          <div>
+            <div class="t-name">Founder</div>
+            <div class="t-role">Northfield Outdoors</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card reveal reveal-delay-3">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"The team moved fast and actually understood fulfillment, not just front-end design. That combination is rare and genuinely hard to find."</p>
+        <div class="t-author">
+          <span class="t-avatar">PP</span>
+          <div>
+            <div class="t-name">Co-Founder</div>
+            <div class="t-role">Petal & Pine</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card reveal reveal-delay-4">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"Our retargeting spend finally has a return we can point to. Retrack treats marketing like a system, not a guess, and it shows in the numbers."</p>
+        <div class="t-author">
+          <span class="t-avatar">FS</span>
+          <div>
+            <div class="t-name">Growth Manager</div>
+            <div class="t-role">Forge Supply Co.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TEAM -->
+<section class="team" id="team">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Leadership</span>
+      <h2>Built and led by people who run commerce, not just code it.</h2>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-avatar">
+          <span class="avatar-letters">MA</span>
+        </div>
+        <div class="team-info">
+          <h3 class="name">Malik Aizaz Ahsan</h3>
+          <span class="role">Founder</span>
+          <p>Malik founded Retrack to give growing brands the same operational backbone as enterprise retailers — one place to build, sell, and track every order, on every channel.</p>
+        </div>
+      </div>
+
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-avatar">
+          <span class="avatar-letters">RR</span>
+        </div>
+        <div class="team-info">
+          <h3 class="name">Razi Rehman Awan</h3>
+          <span class="role">Chief Executive Officer</span>
+          <p>Razi leads Retrack's client partnerships and growth strategy, scaling the studio from single storefront builds into full commerce operations for brands across multiple marketplaces.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <span class="eyebrow">Get In Touch</span>
+        <h2>Let's put your store on track.</h2>
+        <p>Tell us about your business and where it's headed. We'll reply within one business day with next steps.</p>
+        <div class="contact-details">
+          <div class="contact-detail-row">
+            <span class="detail-label">Email</span>
+            <a href="mailto:retrackecommerce@gmail.com" class="detail-value">retrackecommerce@gmail.com</a>
+          </div>
+          <div class="contact-detail-row">
+            <span class="detail-label">Phone</span>
+            <a href="tel:+13025550148" class="detail-value">+1 (302) 555-0148</a>
+          </div>
+          <div class="contact-detail-row">
+            <span class="detail-label">Studio</span>
+            <span class="detail-value">Remote-first · Serving clients worldwide</span>
+          </div>
+          <div class="contact-detail-row">
+            <span class="detail-label">Response Time</span>
+            <span class="detail-value">Within 1 business day</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div id="form-container">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" placeholder="Jane Cooper" required />
+            </div>
+            <div class="form-field">
+              <label for="email">Work email</label>
+              <input type="email" id="email" name="email" placeholder="jane@store.com" required />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="project">Project type</label>
+            <select id="project" name="project">
+              <option value="" disabled selected>Select an option</option>
+              <option>New store build</option>
+              <option>Marketplace expansion</option>
+              <option>Fulfillment & tracking</option>
+              <option>Growth marketing</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="budget">Monthly budget</label>
+            <select id="budget" name="budget">
+              <option value="" disabled selected>Select a range</option>
+              <option>Under $1,000</option>
+              <option>$1,000 – $5,000</option>
+              <option>$5,000 – $15,000</option>
+              <option>$15,000+</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="message">Tell us about your store</label>
+            <textarea id="message" name="message" rows="4" placeholder="What are you selling, and what's slowing you down right now?" required></textarea>
+          </div>
+          <button class="btn btn-primary submit-btn" id="submit-btn" onclick="handleSubmit(event)">
+            <span class="btn-text">Send Message</span>
+            <div class="spinner"></div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CTA BAND -->
+<section class="cta-band">
+  <div class="wrap">
+    <div class="cta-inner reveal">
+      <h2>Ready to put your store on the right track?</h2>
+      <p>Join 180+ brands who've trusted Retrack to build, scale, and manage their e-commerce operations.</p>
+      <a href="#contact" class="btn btn-dark">
+        Get a Free Consultation
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M8 3L12 7L8 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="logo">
+          <span class="logo-mark">R</span>
+          <span class="logo-text">
+            <strong>Retrack</strong>
+            <span class="logo-sub">E-Commerce Services</span>
+          </span>
+        </a>
+        <p>We design, build, and optimize e-commerce stores — then keep every order on track from checkout to doorstep.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+          <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-link" aria-label="Instagram">ig</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#team">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Storefront Development</a></li>
+          <li><a href="#services">Marketplace Management</a></li>
+          <li><a href="#services">Fulfillment & Tracking</a></li>
+          <li><a href="#services">Growth Marketing</a></li>
+          <li><a href="#services">Analytics & Reporting</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:retrackecommerce@gmail.com">retrackecommerce@gmail.com</a></li>
+          <li><a href="tel:+13025550148">+1 (302) 555-0148</a></li>
+          <li><a href="#contact">Start a project</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="yr"></span> Retrack E-Commerce Services. All rights reserved.</span>
+      <span>Founded by Malik Aizaz Ahsan · Led by <a href="#team">Razi Rehman Awan</a>, CEO</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="back-top" id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 12V4M4 8L8 4L12 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script>
+/* ============================================================
+   JAVASCRIPT — Particles, Scroll, Interactions
+============================================================ */
+
+// Year
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// ── Navbar scroll ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+  document.getElementById('back-top').classList.toggle('show', window.scrollY > 400);
+}, { passive: true });
+
+// ── Hamburger ──
+const hamburger = document.getElementById('hamburger');
+const navMobile = document.getElementById('nav-mobile');
+const hamIcon = document.getElementById('ham-icon');
+let menuOpen = false;
+hamburger.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  navMobile.classList.toggle('open', menuOpen);
+  hamIcon.setAttribute('d', menuOpen
+    ? 'M3 3L15 15M15 3L3 15'
+    : 'M2 5H16M2 9H16M2 13H16'
+  );
+});
+document.querySelectorAll('.mobile-link').forEach(a =>
+  a.addEventListener('click', () => {
+    menuOpen = false;
+    navMobile.classList.remove('open');
+    hamIcon.setAttribute('d', 'M2 5H16M2 9H16M2 13H16');
+  })
+);
+
+// ── Scroll reveal ──
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObs.observe(el));
+
+// ── Hero canvas particles ──
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], animId;
+
+  function resize() {
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.r = Math.random() * 1.5 + 0.3;
+      this.vx = (Math.random() - 0.5) * 0.3;
+      this.vy = (Math.random() - 0.5) * 0.3;
+      this.alpha = Math.random() * 0.5 + 0.1;
+      this.color = Math.random() > 0.7
+        ? `rgba(255,106,61,${this.alpha})`
+        : Math.random() > 0.5
+          ? `rgba(61,220,151,${this.alpha})`
+          : `rgba(240,236,228,${this.alpha})`;
+    }
+    update() {
+      this.x += this.vx; this.y += this.vy;
+      if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = this.color;
+      ctx.fill();
+    }
+  }
+
+  function init() {
+    resize();
+    particles = Array.from({ length: 120 }, () => new Particle());
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    // Draw connecting lines
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const d = Math.sqrt(dx*dx + dy*dy);
+        if (d < 100) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(255,106,61,${0.06 * (1 - d/100)})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+    particles.forEach(p => { p.update(); p.draw(); });
+    animId = requestAnimationFrame(draw);
+  }
+
+  init();
+  draw();
+  window.addEventListener('resize', () => { cancelAnimationFrame(animId); init(); draw(); }, { passive: true });
+})();
+
+// ── Live tracker animation ──
+(function() {
+  const stops = document.querySelectorAll('.stop');
+  let current = 2; // 0-indexed, starts at "Shipped"
+  const labels = ['Placed','Processing','Shipped','Out for\nDelivery','Delivered'];
+
+  // Occasionally advance the tracker to show it's live
+  setInterval(() => {
+    if (current < stops.length - 1) {
+      stops[current].classList.remove('active');
+      stops[current].classList.add('done');
+      current++;
+      stops[current].classList.add('active');
+    }
+  }, 6000);
+})();
+
+// ── Form submission ──
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  if (!name || !email || !message) {
+    // Shake animation on missing fields
+    const fields = [
+      !name    ? document.getElementById('name')    : null,
+      !email   ? document.getElementById('email')   : null,
+      !message ? document.getElementById('message') : null,
+    ].filter(Boolean);
+    fields.forEach(f => {
+      f.style.borderColor = '#ff4a4a';
+      f.style.boxShadow = '0 0 0 3px rgba(255,74,74,0.15)';
+      setTimeout(() => { f.style.borderColor = ''; f.style.boxShadow = ''; }, 2000);
+    });
+    return;
+  }
+
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  // Simulate async send
+  setTimeout(() => {
+    document.getElementById('form-container').innerHTML = `
+      <div class="form-success">
+        <div class="form-success-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3 9L7 13L15 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="form-success-text">
+          <strong>Message sent!</strong>
+          Thanks ${name} — your message is on its way. Our team will get back to you at ${email} within one business day.
+        </div>
+      </div>
+    `;
+  }, 1800);
+}
+
+// ── Smooth scroll for all anchor links ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = target.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: offset, behavior: 'smooth' });
+    }
+  });
+});
+
+// ── Number counter animation for proof stats ──
+function animateCount(el, target, suffix, duration = 1200) {
+  const isFloat = target % 1 !== 0;
+  const start = Date.now();
+  const update = () => {
+    const progress = Math.min((Date.now() - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const val = isFloat ? (target * eased).toFixed(1) : Math.round(target * eased);
+    el.textContent = val + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+
+const proofItems = document.querySelectorAll('.hero-proof-item');
+let proofAnimated = false;
+const proofObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !proofAnimated) {
+      proofAnimated = true;
+      const data = [
+        { val: 180, suffix: '+' },
+        { val: 42, suffix: 'M+', prefix: '$' },
+        { val: 98, suffix: '%' },
+      ];
+      proofItems.forEach((item, i) => {
+        const span = item.querySelector('span:first-child');
+        const d = data[i];
+        if (d) {
+          if (d.prefix) {
+            const countEl = { textContent: '' };
+            const origUpdate = () => {};
+            span.textContent = d.prefix;
+            const numEl = document.createElement('span');
+            numEl.textContent = '0';
+            span.appendChild(numEl);
+            animateCount(numEl, d.val, d.suffix);
+          } else {
+            animateCount(span, d.val, d.suffix);
+          }
+        }
+      });
+    }
+  });
+}, { threshold: 0.5 });
+if (proofItems.length) proofObs.observe(proofItems[0]);
+</script>
+</body>
+</html>
